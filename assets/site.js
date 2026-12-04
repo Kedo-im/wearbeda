@@ -143,10 +143,44 @@
   var form = document.getElementById('join-form');
   if (!form || !window.fetch || !window.URLSearchParams) return; // Without these, the form posts normally.
 
-  // Signups are saved only where Netlify hosts the site. Anywhere else (a preview, a file
-  // opened on your computer) the form shows its success state without sending anything.
+  // Signups go to Firestore (Firebase project kedo-f2b75, collection beda_waitlist), and only
+  // from the real site. Anywhere else (a preview, a file opened on your computer) the form
+  // shows its success state without sending anything. Add ?live=1 to test from elsewhere.
   var host = location.hostname;
-  var live = /(^|\.)wearbeda\.com$/.test(host) || /\.netlify\.app$/.test(host);
+  var live = /(^|\.)wearbeda\.com$/.test(host) || /\.github\.io$/.test(host) ||
+    new URLSearchParams(location.search).get('live') === '1';
+  var FIRESTORE = {
+    project: 'kedo-f2b75',
+    key: 'AIzaSyBIMRdQeVBVsi2OqIOjyrID1Sjba4YBBlk', // Public web key; the Firestore rules decide what's allowed.
+    collection: 'beda_waitlist'
+  };
+  function newId() {
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', id = '';
+    var bytes = new Uint8Array(20);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    for (var i = 0; i < bytes.length; i++) id += chars[bytes[i] % chars.length];
+    return id;
+  }
+  function saveSignup() {
+    var db = 'projects/' + FIRESTORE.project + '/databases/(default)/documents';
+    var piece = form.querySelector('input[name=piece]:checked');
+    return fetch('https://firestore.googleapis.com/v1/' + db + ':commit?key=' + FIRESTORE.key, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ writes: [{
+        update: {
+          name: db + '/' + FIRESTORE.collection + '/' + newId(),
+          fields: {
+            email: { stringValue: email.value.toLowerCase() },
+            piece: { stringValue: piece ? piece.value : '' },
+            source: { stringValue: form.elements.source.value }
+          }
+        },
+        currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }]
+      }] })
+    });
+  }
 
   var email = form.elements.email;
   var error = document.getElementById('email-error');
@@ -213,11 +247,8 @@
     }
     busy(true);
     if (!live) { setTimeout(function () { busy(false); done(true); }, 400); return; }
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
-    }).then(function (res) {
+    if (form.elements['bot-field'].value) { busy(false); done(false); return; } // A bot filled the hidden field.
+    saveSignup().then(function (res) {
       if (!res.ok) throw new Error('Status ' + res.status);
       busy(false);
       done(false);
