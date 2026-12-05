@@ -213,6 +213,43 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .story .body{margin-top:var(--space-16)}
 .story .body.muted{color:var(--ash-light)}
 
+/* 9b. Leadership page (/leadership/): AI executives, always labelled as AI */
+.team-sec{padding:calc(var(--nav-h) + var(--space-64)) 0 var(--section)}
+.team-sec .section-head .body{margin-top:var(--space-16)}
+.team{list-style:none;padding:0;display:grid;gap:var(--space-64) var(--space-32)}
+@media (min-width:640px){.team{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.team{grid-template-columns:repeat(3,1fr)}}
+.exec{display:flex;flex-direction:column}
+.portrait{position:relative;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;background:var(--bone);color:var(--kohl)}
+.portrait.sera{background:var(--kohl);color:var(--bone)}
+.portrait.kedo{background:#262e3a;color:#f4f0e8}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media (max-width:639px){.portrait{aspect-ratio:1/1}}
+.mono{font-size:clamp(64px,8vw,104px);line-height:1;font-weight:300;letter-spacing:.06em}
+.likeness{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(21,18,15,.75);color:var(--shell);font-size:13px;line-height:18px}
+.ai-label{align-self:flex-start;margin-top:var(--space-16);padding:2px 10px;border:1px solid var(--ash-light);border-radius:999px;font-size:13px;line-height:18px;font-weight:500;color:var(--kohl)}
+.exec h2{margin-top:var(--space-16);font-size:26px;line-height:32px;font-weight:400}
+.exec .role{margin-top:2px;font-size:15px;line-height:22px;font-weight:500}
+.exec .remit{margin-top:var(--space-8);color:var(--ash)}
+.exec .wears{margin-top:var(--space-8);font-size:15px;line-height:22px;color:var(--ash)}
+.governance{display:grid;gap:var(--space-8);margin-top:var(--space-64);padding:var(--space-32) 24px;background:var(--bone)}
+.governance h2{font-size:20px;line-height:26px;font-weight:500}
+.governance p{max-width:760px;color:var(--ash)}
+@media (min-width:768px){.governance{padding:var(--space-32)}}
+.footer-base .footer-ai{flex-basis:100%}
+.nav-cta.solo{margin-left:auto}
+.founder{display:grid;gap:var(--space-32);margin-bottom:var(--space-64);padding:24px;background:var(--bone)}
+@media (min-width:768px){.founder{grid-template-columns:minmax(220px,340px) 1fr;align-items:center;gap:48px;padding:var(--space-32)}}
+.founder .portrait{background:var(--ash-light)}
+.founder-text{display:flex;flex-direction:column}
+.founder-text h2{margin-top:0;font-size:32px;line-height:38px;font-weight:300}
+.founder-text .role{margin-top:4px;font-size:15px;line-height:22px;font-weight:500}
+.founder-text .remit{margin-top:var(--space-8);max-width:620px;color:var(--ash)}
+.human-label{align-self:flex-start;padding:3px 11px;border-radius:999px;background:var(--kohl);color:var(--shell);font-size:13px;line-height:18px;font-weight:500}
+.team-eyebrow{margin-bottom:var(--space-32)}
+
+.team-sec + .faq{padding-top:0}
+
 /* 10. Questions */
 .faq{padding:var(--section) 0}
 .qa{margin-top:var(--space-32);border-top:1px solid var(--hairline)}
@@ -339,3 +376,4 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .actions.center{justify-content:center}
 .wrist-media{max-width:1200px;margin:0 auto}
 .wrist-media img{width:100%;height:auto}
+.ai-mark{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(21,18,15,.55);color:var(--shell);font-size:11px;line-height:1;font-weight:500;letter-spacing:.04em}
