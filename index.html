@@ -56,6 +56,11 @@
       <img src="assets/img/hero-d.webp" width="2400" height="1350" fetchpriority="high"
            alt="The Accent, a carnelian bead with brass bands and a lit status light, strung between black, cobalt and saffron glass beads.">
     </picture>
+    <!-- The same view with the light off. It fades in and out over the lit image to show both states. -->
+    <picture class="hero-media hero-idle" aria-hidden="true">
+      <source media="(max-width: 699px)" srcset="assets/img/hero-m-idle.webp" width="1080" height="1350">
+      <img src="assets/img/hero-d-idle.webp" width="2400" height="1350" decoding="async" alt="">
+    </picture>
     <div class="hero-copy wrap">
       <p class="eyebrow reveal">Introducing the Accent</p>
       <h1 id="hero-title" class="hero-title reveal">Beads that answer.</h1>
