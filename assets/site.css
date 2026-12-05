@@ -91,14 +91,12 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .hero-media img{width:100%;height:auto}
 .hero-copy{position:relative;padding-top:var(--space-8);padding-bottom:var(--space-64)}
 .lede{margin-top:var(--space-16);font-size:18px;line-height:28px;color:var(--hairline);max-width:520px}
-.render-note{position:absolute;top:calc(125vw - 28px);right:var(--gutter);font-size:12px;line-height:16px;color:var(--ash-light)}
 @media (min-width:900px){
   .hero{display:flex;align-items:center;min-height:max(640px,min(100svh,960px))}
   .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
   .hero-copy{width:100%;padding-top:calc(var(--nav-h) + var(--space-64));padding-bottom:var(--space-128)}
   .hero-copy>*{max-width:min(540px,44vw)}
   .lede{font-size:20px;line-height:30px}
-  .render-note{top:auto;bottom:24px}
 }
 
 /* 2. Mission */
@@ -367,7 +365,6 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .specs li{display:grid;grid-template-columns:84px 1fr;gap:var(--space-16);padding:12px 0;border-bottom:1px solid var(--hairline);font-size:15px;line-height:22px}
 .specs b{font-weight:500}
 .specs span{color:var(--ash)}
-.docks-note{margin-top:var(--space-64);font-size:13px;line-height:18px;color:var(--ash)}
 @media (min-width:900px){.dock-row{grid-template-columns:7fr 5fr;gap:var(--space-64)}.dock-row.flip{grid-template-columns:5fr 7fr}.dock-row.flip .dock-media{order:2}}
 
 /* The Wrist */
