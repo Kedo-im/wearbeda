@@ -62,7 +62,7 @@
   });
 
   // Wear it your way: piece, bead colour, and stone for the Wrist.
-  var names = { strand: ['The Strand', 'Necklace'], wrist: ['The Wrist', "Men's bracelet"], wrap: ['The Wrap', 'Bracelet'], drop: ['The Drop', 'Pendant'], waist: ['The Waist Strand', 'Waist beads'] };
+  var names = { strand: ['The Strand', 'Necklace'], wrist: ['The Wrist', "Men's bracelet"], wrap: ['The Wrap', 'Bracelet'], drop: ['The Drop', 'Pendant'] };
   var beads = { kohl: 'Kohl', shell: 'Shell', cobalt: 'Cobalt' };
   var stones = { onyx: 'Onyx', wood: 'Wood', lava: 'Lava' };
   var img = document.getElementById('wear-img');
@@ -99,7 +99,7 @@
     var warm = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       warm.disconnect();
-      ['strand', 'wrap', 'waist'].forEach(function (f) { Object.keys(beads).forEach(function (p) { (new Image()).src = file(f, p); }); });
+      ['strand', 'wrap'].forEach(function (f) { Object.keys(beads).forEach(function (p) { (new Image()).src = file(f, p); }); });
       Object.keys(stones).forEach(function (s) { (new Image()).src = file('wrist', null, s); });
       (new Image()).src = file('drop');
     }, { rootMargin: '600px 0px' });
