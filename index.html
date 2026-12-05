@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-m.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="assets/img/hero-d.webp" as="image" media="(min-width: 700px)">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261205">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -59,7 +59,7 @@
     <!-- The same view with the light off. It fades in and out over the lit image to show both states. -->
     <picture class="hero-media hero-idle" aria-hidden="true">
       <source media="(max-width: 699px)" srcset="assets/img/hero-m-idle.webp" width="1080" height="1350">
-      <img src="assets/img/hero-d-idle.webp" width="2400" height="1350" decoding="async" alt="">
+      <img src="assets/img/hero-d-idle.webp" width="2400" height="1350" decoding="async" alt="" style="position:absolute;top:0;left:0;opacity:0">
     </picture>
     <div class="hero-copy wrap">
       <p class="eyebrow reveal">Introducing the Accent</p>
@@ -486,6 +486,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=20261205" defer></script>
 </body>
 </html>
