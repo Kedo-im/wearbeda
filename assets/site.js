@@ -111,16 +111,16 @@
   var hero = document.getElementById('top');
   var heroName = document.getElementById('hero-state-name');
   if (hero && heroName && !reduce) {
-    var names = { listening: 'Listening', recording: 'Recording', thinking: 'Thinking', charging: 'Charging', idle: 'Idle' };
+    var lightNames = { listening: 'Listening', recording: 'Recording', thinking: 'Thinking', charging: 'Charging', idle: 'Idle' };
     var intro = [['listening', 1200], ['idle', 1000], ['listening', 1000], ['idle', 1000]];
     var loop = [['listening', 4500], ['recording', 4400], ['thinking', 5600], ['listening', 2500],
                 ['idle', 4000], ['charging', 6400], ['idle', 3000]];
     var caption = heroName.parentNode, step = 0, heroTimer = null, inView = true;
     var showLight = function (s) {
       hero.setAttribute('data-light', s);
-      if (heroName.textContent === names[s]) return;
+      if (heroName.textContent === lightNames[s]) return;
       caption.classList.add('swap');
-      setTimeout(function () { heroName.textContent = names[s]; caption.classList.remove('swap'); }, 250);
+      setTimeout(function () { heroName.textContent = lightNames[s]; caption.classList.remove('swap'); }, 250);
     };
     var next = function () {
       heroTimer = null;
