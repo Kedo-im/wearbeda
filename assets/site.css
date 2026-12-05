@@ -98,26 +98,28 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
   .hero-copy>*{max-width:min(540px,44vw)}
   .lede{font-size:20px;line-height:30px}
 }
-/* The light-off view sits exactly over the lit one and fades in and out: lit, idle, lit.
-   On load it switches quickly twice (1s to 7s), then settles into the slow 11s cycle. */
-.hero-idle img{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-  .hero-idle img,.hero-state .st-off{animation:hero-idle-quick 3s ease-in-out 1s 2,hero-idle 11s ease-in-out 7s infinite}
-  .hero-state .st-on{animation:hero-lit-quick 3s ease-in-out 1s 2,hero-lit 11s ease-in-out 7s infinite}
-}
-@keyframes hero-idle-quick{0%,12%{opacity:0}32%,58%{opacity:1}78%,100%{opacity:0}}
-@keyframes hero-idle{0%,32%{opacity:0}48%,78%{opacity:1}94%,100%{opacity:0}}
-@keyframes hero-lit-quick{0%,12%{opacity:1}32%,58%{opacity:0}78%,100%{opacity:1}}
-@keyframes hero-lit{0%,32%{opacity:1}48%,78%{opacity:0}94%,100%{opacity:1}}
+/* The hero's status light. The light-off view sits exactly over the lit one; how much of it shows sets
+   the light. assets/site.js steps .hero[data-light] through the states (the same ones as section 5):
+   two quick on/off switches on load, then listening, recording, thinking, idle and charging. */
+.hero-idle img{position:absolute;top:0;left:0;opacity:0;pointer-events:none;transition:opacity 1.2s ease-in-out}
+.hero.quick .hero-idle img{transition-duration:.45s}
+.hero[data-light=idle] .hero-idle img{opacity:1}
+.hero[data-light=recording] .hero-idle img{animation:hl-pulse 2s ease-in-out infinite}
+.hero[data-light=charging] .hero-idle img{opacity:.88;animation:hl-breathe 3.2s ease-in-out infinite}
+.hero[data-light=thinking] .hero-idle img{opacity:.75;-webkit-mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:sl-sweep 1.4s linear infinite}
+@keyframes hl-pulse{0%,100%{opacity:0}50%{opacity:.85}}
+@keyframes hl-breathe{0%,100%{opacity:.88}50%{opacity:0}}
 /* The light's state, where the image ends: under it on phones, bottom right on wide screens. */
-.hero-state{position:absolute;z-index:1;top:calc(125vw - 34px);right:var(--gutter);font-size:13px;line-height:18px;letter-spacing:.02em;color:var(--hairline);pointer-events:none}
+.hero-state{position:absolute;z-index:1;top:calc(125vw - 34px);right:var(--gutter);display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;letter-spacing:.02em;color:var(--hairline);pointer-events:none;transition:opacity .25s}
+.hero-state.swap{opacity:0}
 @media (min-width:700px){.hero-state{top:calc(56.25vw - 34px)}}
 @media (min-width:900px){.hero-state{top:auto;bottom:28px}}
-.hero-state .st{display:flex;align-items:center;gap:8px}
-.hero-state .st-off{position:absolute;top:0;right:0;opacity:0}
-.hero-state i{flex:none;width:7px;height:7px;border-radius:50%}
-.hero-state .st-on i{background:#ffc49a;box-shadow:0 0 6px 1px rgba(255,138,80,.85)}
-.hero-state .st-off i{border:1px solid var(--ash-light)}
+.hero-state i{flex:none;width:7px;height:7px;border-radius:50%;background:#ffc49a;box-shadow:0 0 6px 1px rgba(255,138,80,.85)}
+.hero[data-light=idle] .hero-state i{background:none;box-shadow:none;border:1px solid var(--ash-light)}
+.hero[data-light=recording] .hero-state i{animation:sl-pulse 2s ease-in-out infinite}
+.hero[data-light=thinking] .hero-state i{animation:sl-pulse 1.4s ease-in-out infinite}
+.hero[data-light=charging] .hero-state i{animation:sl-breathe 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero-idle img,.hero-state i{animation:none!important;transition:none}}
 
 /* 2. Mission */
 .mission{padding:var(--section) 0;text-align:center}

@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-m.webp" as="image" media="(max-width: 699px)">
 <link rel="preload" href="assets/img/hero-d.webp" as="image" media="(min-width: 700px)">
-<link rel="stylesheet" href="assets/site.css?v=20261205c">
+<link rel="stylesheet" href="assets/site.css?v=20261205d">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -50,19 +50,20 @@
 <main>
 
   <!-- Hero -->
-  <section class="hero dark" id="top" data-theme="dark" aria-labelledby="hero-title">
+  <section class="hero dark" id="top" data-theme="dark" data-light="listening" aria-labelledby="hero-title">
     <picture class="hero-media">
       <source media="(max-width: 699px)" srcset="assets/img/hero-m.webp" width="1080" height="1350">
       <img src="assets/img/hero-d.webp" width="2400" height="1350" fetchpriority="high"
            alt="The Accent, a carnelian bead with brass bands and a lit status light, strung between black, cobalt and saffron glass beads.">
     </picture>
-    <!-- The same view with the light off. It fades in and out over the lit image to show both states. -->
+    <!-- The same view with the light off, layered over the lit one. assets/site.js steps the hero's
+         data-light through the status light's states, and the CSS shows each one with this layer. -->
     <picture class="hero-media hero-idle" aria-hidden="true">
       <source media="(max-width: 699px)" srcset="assets/img/hero-m-idle.webp" width="1080" height="1350">
-      <img src="assets/img/hero-d-idle.webp" width="2400" height="1350" decoding="async" alt="" style="position:absolute;top:0;left:0;opacity:0">
+      <img src="assets/img/hero-d-idle.webp" width="2400" height="1350" decoding="async" alt="">
     </picture>
-    <!-- Names the light's state, in step with the fade above. -->
-    <p class="hero-state" aria-hidden="true"><span class="st st-on"><i></i>Listening</span><span class="st st-off" style="opacity:0"><i></i>Idle</span></p>
+    <!-- Names the light's current state. -->
+    <p class="hero-state" aria-hidden="true"><i></i><span id="hero-state-name">Listening</span></p>
     <div class="hero-copy wrap">
       <p class="eyebrow reveal">Introducing the Accent</p>
       <h1 id="hero-title" class="hero-title reveal">Beads that answer.</h1>
@@ -488,6 +489,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261205c" defer></script>
+<script src="assets/site.js?v=20261205d" defer></script>
 </body>
 </html>

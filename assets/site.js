@@ -106,6 +106,43 @@
     warm.observe(wear);
   }
 
+  // Hero status light: two quick on/off switches on load, then a slow tour of the states.
+  // The CSS (.hero[data-light=...]) draws each state; the caption names it.
+  var hero = document.getElementById('top');
+  var heroName = document.getElementById('hero-state-name');
+  if (hero && heroName && !reduce) {
+    var names = { listening: 'Listening', recording: 'Recording', thinking: 'Thinking', charging: 'Charging', idle: 'Idle' };
+    var intro = [['listening', 1200], ['idle', 1000], ['listening', 1000], ['idle', 1000]];
+    var loop = [['listening', 4500], ['recording', 4400], ['thinking', 4200], ['listening', 2500],
+                ['idle', 4000], ['charging', 6400], ['idle', 3000]];
+    var caption = heroName.parentNode, step = 0, heroTimer = null, inView = true;
+    var showLight = function (s) {
+      hero.setAttribute('data-light', s);
+      if (heroName.textContent === names[s]) return;
+      caption.classList.add('swap');
+      setTimeout(function () { heroName.textContent = names[s]; caption.classList.remove('swap'); }, 250);
+    };
+    var next = function () {
+      heroTimer = null;
+      if (!inView || document.hidden) return;
+      var quick = step < intro.length, item = quick ? intro[step] : loop[(step - intro.length) % loop.length];
+      hero.classList.toggle('quick', quick);
+      showLight(item[0]);
+      step++;
+      heroTimer = setTimeout(next, item[1]);
+    };
+    var resume = function () { if (!heroTimer && inView && !document.hidden) next(); };
+    document.addEventListener('visibilitychange', resume);
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        resume();
+      }).observe(hero);
+    } else {
+      resume();
+    }
+  }
+
   // Status light: cycle through the states while on screen, until someone picks one.
   var view = document.getElementById('status-view');
   var desc = document.getElementById('state-desc');
