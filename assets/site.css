@@ -98,11 +98,13 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
   .hero-copy>*{max-width:min(540px,44vw)}
   .lede{font-size:20px;line-height:30px}
 }
-/* The light-off view sits exactly over the lit one and slowly fades in and out: lit, idle, lit. */
+/* The light-off view sits exactly over the lit one and fades in and out: lit, idle, lit.
+   On load it switches quickly twice (1s to 7s), then settles into the slow 11s cycle. */
 .hero-idle img{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .hero-idle img{animation:hero-idle 11s ease-in-out 3s infinite}
+  .hero-idle img{animation:hero-idle-quick 3s ease-in-out 1s 2,hero-idle 11s ease-in-out 7s infinite}
 }
+@keyframes hero-idle-quick{0%,12%{opacity:0}32%,58%{opacity:1}78%,100%{opacity:0}}
 @keyframes hero-idle{0%,32%{opacity:0}48%,78%{opacity:1}94%,100%{opacity:0}}
 
 /* 2. Mission */
