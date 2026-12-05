@@ -113,7 +113,7 @@
   if (hero && heroName && !reduce) {
     var names = { listening: 'Listening', recording: 'Recording', thinking: 'Thinking', charging: 'Charging', idle: 'Idle' };
     var intro = [['listening', 1200], ['idle', 1000], ['listening', 1000], ['idle', 1000]];
-    var loop = [['listening', 4500], ['recording', 4400], ['thinking', 4200], ['listening', 2500],
+    var loop = [['listening', 4500], ['recording', 4400], ['thinking', 5600], ['listening', 2500],
                 ['idle', 4000], ['charging', 6400], ['idle', 3000]];
     var caption = heroName.parentNode, step = 0, heroTimer = null, inView = true;
     var showLight = function (s) {

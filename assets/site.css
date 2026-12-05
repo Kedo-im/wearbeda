@@ -106,7 +106,7 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .hero[data-light=idle] .hero-idle img{opacity:1}
 .hero[data-light=recording] .hero-idle img{animation:hl-pulse 2s ease-in-out infinite}
 .hero[data-light=charging] .hero-idle img{opacity:.88;animation:hl-breathe 3.2s ease-in-out infinite}
-.hero[data-light=thinking] .hero-idle img{opacity:.75;-webkit-mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:sl-sweep 1.4s linear infinite}
+.hero[data-light=thinking] .hero-idle img{opacity:.75;-webkit-mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);mask-image:linear-gradient(53deg,#000 35%,transparent 50%,#000 65%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:sl-sweep 2.8s linear infinite}
 @keyframes hl-pulse{0%,100%{opacity:0}50%{opacity:.85}}
 @keyframes hl-breathe{0%,100%{opacity:.88}50%{opacity:0}}
 /* The light's state, where the image ends: under it on phones, bottom right on wide screens. */
@@ -117,7 +117,7 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .hero-state i{flex:none;width:7px;height:7px;border-radius:50%;background:#ffc49a;box-shadow:0 0 6px 1px rgba(255,138,80,.85)}
 .hero[data-light=idle] .hero-state i{background:none;box-shadow:none;border:1px solid var(--ash-light)}
 .hero[data-light=recording] .hero-state i{animation:sl-pulse 2s ease-in-out infinite}
-.hero[data-light=thinking] .hero-state i{animation:sl-pulse 1.4s ease-in-out infinite}
+.hero[data-light=thinking] .hero-state i{animation:sl-pulse 2.8s ease-in-out infinite}
 .hero[data-light=charging] .hero-state i{animation:sl-breathe 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.hero-idle img,.hero-state i{animation:none!important;transition:none}}
 
