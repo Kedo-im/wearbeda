@@ -102,10 +102,22 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
    On load it switches quickly twice (1s to 7s), then settles into the slow 11s cycle. */
 .hero-idle img{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .hero-idle img{animation:hero-idle-quick 3s ease-in-out 1s 2,hero-idle 11s ease-in-out 7s infinite}
+  .hero-idle img,.hero-state .st-off{animation:hero-idle-quick 3s ease-in-out 1s 2,hero-idle 11s ease-in-out 7s infinite}
+  .hero-state .st-on{animation:hero-lit-quick 3s ease-in-out 1s 2,hero-lit 11s ease-in-out 7s infinite}
 }
 @keyframes hero-idle-quick{0%,12%{opacity:0}32%,58%{opacity:1}78%,100%{opacity:0}}
 @keyframes hero-idle{0%,32%{opacity:0}48%,78%{opacity:1}94%,100%{opacity:0}}
+@keyframes hero-lit-quick{0%,12%{opacity:1}32%,58%{opacity:0}78%,100%{opacity:1}}
+@keyframes hero-lit{0%,32%{opacity:1}48%,78%{opacity:0}94%,100%{opacity:1}}
+/* The light's state, where the image ends: under it on phones, bottom right on wide screens. */
+.hero-state{position:absolute;z-index:1;top:calc(125vw - 34px);right:var(--gutter);font-size:13px;line-height:18px;letter-spacing:.02em;color:var(--hairline);pointer-events:none}
+@media (min-width:700px){.hero-state{top:calc(56.25vw - 34px)}}
+@media (min-width:900px){.hero-state{top:auto;bottom:28px}}
+.hero-state .st{display:flex;align-items:center;gap:8px}
+.hero-state .st-off{position:absolute;top:0;right:0;opacity:0}
+.hero-state i{flex:none;width:7px;height:7px;border-radius:50%}
+.hero-state .st-on i{background:#ffc49a;box-shadow:0 0 6px 1px rgba(255,138,80,.85)}
+.hero-state .st-off i{border:1px solid var(--ash-light)}
 
 /* 2. Mission */
 .mission{padding:var(--section) 0;text-align:center}
