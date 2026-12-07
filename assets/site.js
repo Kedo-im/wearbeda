@@ -72,7 +72,7 @@
   function picked(name) { var c = document.querySelector('input[name=' + name + ']:checked'); return c ? c.value : null; }
   function file(form, palette, stone) {
     var f = form === 'drop' ? 'f-drop' : form === 'wrist' ? 'f-wrist-' + stone : 'f-' + form + '-' + palette;
-    return 'assets/img/' + f + '.webp';
+    return 'assets/img/' + f + '.webp?v=20261207c';
   }
   function showPiece() {
     var form = picked('form'), palette = picked('palette'), stone = picked('stone');
@@ -300,7 +300,7 @@
   document.getElementById('share').addEventListener('click', function () {
     var url = 'https://wearbeda.com/?utm_source=share';
     if (navigator.share) {
-      navigator.share({ title: 'Beda', text: 'Beads that answer. The Beda waitlist is open.', url: url }).catch(function () {});
+      navigator.share({ title: 'Beda', text: 'Beads with intelligence. The Beda waitlist is open.', url: url }).catch(function () {});
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(function () { shareStatus.textContent = 'Link copied.'; },
         function () { shareStatus.textContent = url; });
