@@ -176,6 +176,20 @@
     }
   }
 
+  // Still beads: show the bead at rest, or the soft color it shows after a touch. One color at a time.
+  var still = document.getElementById('still-view');
+  var toneDesc = document.getElementById('tone-desc');
+  if (still) {
+    var tones = {
+      rest: 'At rest: pale and quiet, simply a bead.',
+      cobalt: 'After a touch: a soft cobalt color inside the stone.',
+      saffron: 'After a touch: a soft saffron color inside the stone.'
+    };
+    each('input[name=tone]', function (r) {
+      r.addEventListener('change', function () { still.setAttribute('data-tone', r.value); toneDesc.textContent = tones[r.value]; });
+    });
+  }
+
   // Waitlist ----------------------------------------------------------------
   var form = document.getElementById('join-form');
   if (!form || !window.fetch || !window.URLSearchParams) return; // Without these, the form posts normally.

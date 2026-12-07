@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-m.webp?v=20261207c" as="image" media="(max-width: 699px)">
 <link rel="preload" href="assets/img/hero-d.webp?v=20261207c" as="image" media="(min-width: 700px)">
-<link rel="stylesheet" href="assets/site.css?v=20261205e">
+<link rel="stylesheet" href="assets/site.css?v=20261207c">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -207,11 +207,11 @@
         <article class="dock-row" aria-labelledby="homedock-title">
           <figure class="dock-media reveal">
             <img src="assets/img/homedock-hero.webp?v=20261207c" width="2000" height="1500" loading="lazy" decoding="async"
-                 alt="The Home Dock: a round bone-colored dish with a perforated speaker band and a champagne base. An onyx Wrist bracelet lies in the dish, its Accent on the charging pad, and the dock's status light glows on the front.">
+                 alt="Beda Home: a round bone-colored dish with a perforated speaker band and a champagne base. An onyx Wrist bracelet lies in the dish, its Accent on the charging pad, and the dock's status light glows on the front.">
           </figure>
           <div class="dock-copy">
             <p class="eyebrow reveal">For your nightstand</p>
-            <h3 id="homedock-title" class="dock-name reveal">Home Dock</h3>
+            <h3 id="homedock-title" class="dock-name reveal">Beda Home</h3>
             <p class="body reveal">A stone-soft dish that charges the Accent and gives it a voice. Lay your strand or bracelet in it, press the button, and talk to your assistant out loud while it charges.</p>
             <ul class="specs reveal">
               <li><b>Charging</b><span>Magnetic pad with two contacts in the floor of the dish</span></li>
@@ -344,6 +344,42 @@
     <div class="wrap"><p class="note">Example requests. What your assistant can do depends on the assistant and the apps you connect to it.</p></div>
   </section>
 
+  <!-- The daily ritual. Planned software on Beda Home: wellness here means a person's own pause and words,
+       never a health claim, and Beda Home's voice stays calm, brief and practical. -->
+  <section class="ritual-sec" id="ritual" data-theme="light" aria-labelledby="ritual-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">The daily ritual</p>
+        <h2 id="ritual-title" class="display reveal">Intention. Presence. Reflection.</h2>
+        <p class="body reveal">Beda Home sits by your bed and frames an ordinary day. Lift your jewelry off in the morning, keep what matters through the day, and lay it down again at night.</p>
+      </div>
+      <ol class="ritual">
+        <li class="reveal">
+          <img src="assets/img/ritual-morning.webp?v=20261207d" width="900" height="900" loading="lazy" decoding="async"
+               alt="Beda Home in bone with the onyx Wrist resting in its dish, the Accent on the charging pad.">
+          <p class="act">Morning</p>
+          <h3>Intention</h3>
+          <p>Lift your strand or bracelet off Beda Home, and it gives you a short brief for the day. Say what you want from the day, and it's noted.</p>
+        </li>
+        <li class="reveal">
+          <img src="assets/img/ritual-day.webp?v=20261207d" width="900" height="900" loading="lazy" decoding="async"
+               alt="The Strand worn at the collarbone, the Accent centered at the front.">
+          <p class="act">Through the day</p>
+          <h3>Presence</h3>
+          <p>A thought arrives mid-conversation. One click keeps it, and you turn back to the people in front of you.</p>
+        </li>
+        <li class="reveal">
+          <img src="assets/img/ritual-evening.webp?v=20261207d" width="900" height="900" loading="lazy" decoding="async"
+               alt="Beda Home from the front: a low bone dish with a perforated speaker band and a champagne base.">
+          <p class="act">Evening</p>
+          <h3>Reflection</h3>
+          <p>Lay it back in the dish. A soft glow says your evening review is ready: what you kept today, and the intention you set this morning. A quiet reflection is there if you want it.</p>
+        </li>
+      </ol>
+      <p class="note reveal">Planned features. Beda is in development.</p>
+    </div>
+  </section>
+
   <!-- The Wrist -->
   <section class="wrist dark" id="wrist" data-theme="dark" aria-labelledby="wrist-title">
     <div class="wrap">
@@ -363,6 +399,44 @@
     </figure>
   </section>
 
+  <!-- Still beads: a future concept. Show them only as jewelry: never how beads connect, charge or share data,
+       no health claims, and at most one colored Still bead in view (the picker shows one color at a time). -->
+  <section class="still" id="still" data-theme="light" aria-labelledby="still-title">
+    <div class="wrap split">
+      <figure class="split-media still-view reveal" id="still-view" data-tone="rest">
+        <img src="assets/img/still-rest.webp?v=20261207d" width="1000" height="1000" loading="lazy" decoding="async"
+             alt="A Still bead: a pale, milky round bead with a slim brass band at each end.">
+        <img class="tone" data-tone="cobalt" src="assets/img/still-cobalt.webp?v=20261207d" width="1000" height="1000" loading="lazy" decoding="async" alt="">
+        <img class="tone" data-tone="saffron" src="assets/img/still-saffron.webp?v=20261207d" width="1000" height="1000" loading="lazy" decoding="async" alt="">
+      </figure>
+      <div class="split-copy">
+        <p class="eyebrow reveal">Still beads · Future concept</p>
+        <h2 id="still-title" class="display reveal">A bead for the pause.</h2>
+        <p class="body reveal">Still beads are a planned family of smaller, round beads that join the Accent on the same piece. The first gives a soft vibration as a cue to move, step into daylight, breathe or rest. Touch it, and a soft color shows inside the stone.</p>
+        <fieldset class="swatches reveal">
+          <legend>Show the bead</legend>
+          <div class="swatch-row">
+            <label><input type="radio" name="tone" value="rest" checked><span class="dot" style="--c:#e6e8ec"></span><span class="name">At rest</span></label>
+            <label><input type="radio" name="tone" value="cobalt"><span class="dot" style="--c:#a3b2e4"></span><span class="name">Cobalt</span></label>
+            <label><input type="radio" name="tone" value="saffron"><span class="dot" style="--c:#efd1a8"></span><span class="name">Saffron</span></label>
+          </div>
+        </fieldset>
+        <p class="selection" id="tone-desc" aria-live="polite">At rest: pale and quiet, simply a bead.</p>
+        <ul class="still-facts reveal">
+          <li><b>Round</b><span>16 mm across, smaller than the Accent</span></li>
+          <li><b>Stone</b><span>Milky, translucent glass with slim brass bands</span></li>
+          <li><b>No microphone</b><span>Still beads don't listen or record</span></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="still-strand reveal">
+      <img src="assets/img/still-strand.webp?v=20261207d" width="1940" height="660" loading="lazy" decoding="async"
+           alt="The Strand with the Accent at the front and a pale Still bead on each side of it.">
+      <figcaption>On the Strand: one Still bead on each side of the Accent.</figcaption>
+    </figure>
+    <div class="wrap"><p class="note center">Future concept. Still beads are in design and not yet available.</p></div>
+  </section>
+
   <!-- Privacy -->
   <section class="privacy-sec" id="privacy" data-theme="light" aria-labelledby="privacy-title">
     <div class="wrap">
@@ -371,7 +445,7 @@
         <h2 id="privacy-title" class="display reveal">Designed to listen only when you ask.</h2>
       </div>
       <ul class="commit">
-        <li class="reveal"><h3>Nothing without a click</h3><p>The microphones turn on only after you click or hold the Accent, or press the Home Dock's button.</p></li>
+        <li class="reveal"><h3>Nothing without a click</h3><p>The microphones turn on only after you click or hold the Accent, or press Beda Home's button.</p></li>
         <li class="reveal"><h3>The light never hides</h3><p>Whenever it's listening or recording, the status light is on.</p></li>
         <li class="reveal"><h3>Your assistant, your account</h3><p>Your words go to the AI assistant you choose, under your own account and its settings.</p></li>
         <li class="reveal"><h3>Never sold</h3><p>We won't sell your data or use it for advertising.</p></li>
@@ -396,11 +470,12 @@
       <div class="qa">
         <details><summary>What is Beda?</summary><p>Fine jewelry in the spirit of African beadwork, with one intelligent bead, the Accent, that works with the AI assistant you already use.</p></details>
         <details><summary>What do the clicks do?</summary><p>Click to start or stop a voice note. Double-click to talk to your AI assistant. Press and hold to start or stop recording a conversation.</p></details>
+        <details><summary>Does the Accent have a speaker?</summary><p>No. The Accent listens, and your assistant answers through your phone, your earbuds or Beda Home.</p></details>
         <details><summary>Is it always listening?</summary><p>No. It listens only after you click or hold it, and the status light stays on the whole time. Before anyone wears one, we'll publish exactly how it works and what it keeps.</p></details>
         <details><summary>Can it record conversations?</summary><p>Yes, when you press and hold. The status light stays on while it records, so the people around you can see it. Recording laws differ from place to place, so get consent wherever it's required.</p></details>
-        <details><summary>How does it charge?</summary><p>On either of two magnetic docks. Contacts on the underside of the Accent meet the dock's pad, so there's no port to plug in. The Home Dock stays by your bed and adds a speaker. The Travel Dock is a small puck on a cable.</p></details>
-        <details><summary>Can I talk to Beda while it charges?</summary><p>Yes, on the Home Dock. Press its button and speak, and your assistant answers through the dock's speaker.</p></details>
-        <details><summary>Does the Home Dock listen all the time?</summary><p>No. It listens only after you press its button, and its light stays on while it does.</p></details>
+        <details><summary>How does it charge?</summary><p>On either of two magnetic docks. Contacts on the underside of the Accent meet the dock's pad, so there's no port to plug in. Beda Home stays by your bed and adds a speaker. The Travel Dock is a small puck on a cable.</p></details>
+        <details><summary>Can I talk to Beda while it charges?</summary><p>Yes, on Beda Home. Press its button and speak, and your assistant answers through the dock's speaker.</p></details>
+        <details><summary>Does Beda Home listen all the time?</summary><p>No. It listens only after you press its button, and its light stays on while it does.</p></details>
         <details><summary>Which AI assistants will it work with?</summary><p>We're building for the assistants people already use, and we'll confirm each one before launch.</p></details>
         <details><summary>When does it ship, and what will it cost?</summary><p>Waitlist members hear first.</p></details>
         <details><summary>Are these photographs?</summary><p>Not yet. The images on this page are concept renders. We'll share photographs of the real pieces as they're made.</p></details>
@@ -466,7 +541,7 @@
     </div>
     <nav class="footer-col" aria-label="Explore">
       <p class="footer-head">Explore</p>
-      <a href="#wear">Wear it</a><a href="#accent">The Accent</a><a href="#how">How it works</a><a href="#inside">Inside</a><a href="#wrist">The Wrist</a><a href="#privacy">Privacy</a><a href="leadership/">Leadership</a>
+      <a href="#wear">Wear it</a><a href="#accent">The Accent</a><a href="#how">How it works</a><a href="#inside">Inside</a><a href="#ritual">Daily ritual</a><a href="#wrist">The Wrist</a><a href="#still">Still beads</a><a href="#privacy">Privacy</a><a href="leadership/">Leadership</a>
     </nav>
     <nav class="footer-col" aria-label="Follow">
       <p class="footer-head">Follow</p>
@@ -483,10 +558,10 @@
   </div>
   <div class="wrap footer-base">
     <p>© 2026 Beda · wearbeda.com</p>
-    <p>Images are concept renders. Final design may change.</p>
+    <p>Concept. Product in development. Images are concept renders.</p>
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261207d" defer></script>
+<script src="assets/site.js?v=20261207e" defer></script>
 </body>
 </html>
