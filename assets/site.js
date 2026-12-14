@@ -215,6 +215,7 @@
   function saveSignup() {
     var db = 'projects/' + FIRESTORE.project + '/databases/(default)/documents';
     var piece = form.querySelector('input[name=piece]:checked');
+    var interest = form.querySelector('input[name=interest]:checked');
     return fetch('https://firestore.googleapis.com/v1/' + db + ':commit?key=' + FIRESTORE.key, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -224,6 +225,7 @@
           fields: {
             email: { stringValue: email.value.toLowerCase() },
             piece: { stringValue: piece ? piece.value : '' },
+            interest: { stringValue: interest ? interest.value : '' },
             source: { stringValue: form.elements.source.value }
           }
         },
@@ -263,8 +265,8 @@
   }
   email.addEventListener('input', function () { if (error.textContent) showError(''); });
 
-  // The piece question is optional, so a second tap clears the choice.
-  each('input[name=piece]', function (radio) {
+  // Both questions are optional, so a second tap clears the choice.
+  each('input[name=piece], input[name=interest]', function (radio) {
     function remember() { radio.dataset.was = radio.checked ? '1' : ''; }
     radio.addEventListener('pointerdown', remember);
     radio.addEventListener('keydown', function (e) { if (e.key === ' ') remember(); });

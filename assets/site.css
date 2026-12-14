@@ -329,6 +329,7 @@ h1,h2,h3,.statement,.statement-sub,.lede,.body,.card .q,summary,.commit p{text-w
 .chip:hover span{border-color:var(--shell)}
 .chip input:checked+span{background:var(--shell);border-color:var(--shell);color:var(--kohl)}
 .chip input:focus-visible+span{outline:2px solid var(--shell);outline-offset:2px}
+.chips.stack{grid-template-columns:1fr}
 @media (min-width:600px){.chips{display:flex;flex-wrap:wrap}.chip span{width:auto}}
 .hp{display:none}
 .join .button{margin-top:var(--space-32)}
